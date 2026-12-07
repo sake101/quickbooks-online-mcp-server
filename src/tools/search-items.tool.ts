@@ -81,13 +81,13 @@ const advancedCriteriaSchema = z.object({
 
 // Runtime schema used internally for validation
 const RUNTIME_CRITERIA_SCHEMA = z.union([
-  z.record(z.any()),
-  z.array(z.record(z.any())),
+  z.record(z.string(), z.any()),
+  z.array(z.record(z.string(), z.any())),
   advancedCriteriaSchema,
 ]);
 
 // Exposed schema for OpenAI/JSON – use broad schema to avoid deep $ref issues
-const toolSchema = z.object({ criteria: z.any() });
+const toolSchema = z.object({ criteria: z.any().optional() });
 
 const toolHandler = async ({ params }: any) => {
   const { criteria } = params;
@@ -141,4 +141,3 @@ export const SearchItemsTool: ToolDefinition<typeof toolSchema> = {
   description: toolDescription,
   schema: toolSchema,
   handler: toolHandler,
-}; 
