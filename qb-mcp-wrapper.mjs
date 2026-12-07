@@ -4,7 +4,7 @@
 // this wrapper syncs changes back to Supabase so the daily agent stays in sync.
 
 import { spawn } from 'child_process';
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -59,17 +59,6 @@ function writeEnvFile(tokens) {
     `QUICKBOOKS_ENVIRONMENT=production`,
   ];
   writeFileSync(ENV_PATH, lines.join('\n') + '\n');
-}
-
-function readEnvFile() {
-  if (!existsSync(ENV_PATH)) return null;
-  const content = readFileSync(ENV_PATH, 'utf-8');
-  const vars = {};
-  for (const line of content.split('\n')) {
-    const m = line.match(/^(\w+)=(.+)$/);
-    if (m) vars[m[1]] = m[2];
-  }
-  return vars;
 }
 
 async function main() {

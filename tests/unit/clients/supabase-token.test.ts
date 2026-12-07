@@ -21,6 +21,15 @@ function jsonResponse(status: number, body: unknown): Response {
 }
 
 describe("getSupabaseEnv", () => {
+  it("reads the process environment by default", () => {
+    jest.replaceProperty(process, "env", {
+      SUPABASE_URL: CFG.url,
+      SUPABASE_SERVICE_ROLE_KEY: CFG.serviceKey,
+    });
+
+    expect(getSupabaseEnv()).toEqual(CFG);
+  });
+
   it("returns config when both vars are present", () => {
     const cfg = getSupabaseEnv({
       SUPABASE_URL: "https://proj.supabase.co",
@@ -53,6 +62,14 @@ describe("getSupabaseEnv", () => {
 });
 
 describe("refreshViaEdgeFunction", () => {
+  it("uses the default fetch and rejects an empty success response", async () => {
+    jest.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse(200, {}));
+
+    await expect(refreshViaEdgeFunction(CFG)).rejects.toThrow(
+      "qb-token-refresh Edge Function returned no access_token",
+    );
+  });
+
   it("calls the Edge Function with the correct URL, auth header and body", async () => {
     const fetchImpl = jest
       .fn<typeof fetch>()
@@ -127,6 +144,12 @@ describe("refreshViaEdgeFunction", () => {
 });
 
 describe("pullRefreshTokenFromSupabase", () => {
+  it("returns null when the default fetch returns a null body", async () => {
+    jest.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse(200, null));
+
+    expect(await pullRefreshTokenFromSupabase(CFG)).toBeNull();
+  });
+
   it("returns the latest refresh token from qb_tokens", async () => {
     const fetchImpl = jest
       .fn<typeof fetch>()

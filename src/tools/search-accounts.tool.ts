@@ -105,8 +105,8 @@ const advancedCriteriaSchema = z.object({
 
 // Runtime schema keeps full validation
 const RUNTIME_CRITERIA_SCHEMA = z.union([
-  z.record(z.any()),
-  z.array(z.record(z.any())),
+  z.record(z.string(), z.any()),
+  z.array(z.record(z.string(), z.any())),
   advancedCriteriaSchema,
 ]);
 
@@ -164,7 +164,7 @@ function normalizeAccountCriteria(criteria: any): any {
 }
 
 // Schema exposed to function definition – use broad schema to sidestep $ref errors
-const criteriaSchema = z.any();
+const criteriaSchema = z.any().optional();
 
 const toolSchema = z.object({ criteria: criteriaSchema });
 
@@ -195,4 +195,4 @@ export const SearchAccountsTool: ToolDefinition<typeof toolSchema> = {
   description: toolDescription,
   schema: toolSchema,
   handler: toolHandler,
-}; 
+};
