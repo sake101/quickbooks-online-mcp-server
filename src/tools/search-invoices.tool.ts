@@ -135,3 +135,4 @@ export const SearchInvoicesTool: ToolDefinition<typeof toolSchema> = {
   description: toolDescription,
   schema: toolSchema,
   handler: toolHandler,
+};

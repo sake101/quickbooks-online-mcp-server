@@ -141,3 +141,4 @@ export const SearchItemsTool: ToolDefinition<typeof toolSchema> = {
   description: toolDescription,
   schema: toolSchema,
   handler: toolHandler,
+};

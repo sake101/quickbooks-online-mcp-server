@@ -195,3 +195,4 @@ export const SearchAccountsTool: ToolDefinition<typeof toolSchema> = {
   description: toolDescription,
   schema: toolSchema,
   handler: toolHandler,
+};
